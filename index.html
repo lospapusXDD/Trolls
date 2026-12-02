@@ -1,444 +1,222 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hola :)</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;font-family:'Share Tech Mono',monospace;overflow:hidden;cursor:default;user-select:none}
-
-/* ══ MENÚ ══ */
-#menu{position:fixed;inset:0;background:radial-gradient(ellipse at center,#0a1a0f 0%,#000 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;gap:20px}
-#menu-title{font-family:'Orbitron',sans-serif;font-size:clamp(18px,4vw,36px);color:#00ffcc;letter-spacing:6px;text-align:center;text-shadow:0 0 20px #00ffcc}
-#menu-sub{font-size:clamp(10px,2vw,13px);color:#00ffcc55;letter-spacing:3px;text-align:center;margin-top:-10px}
-#menu-warn{font-size:clamp(9px,1.5vw,12px);color:#ffaa00;letter-spacing:2px;text-align:center;border:1px solid #ffaa0055;padding:8px 20px;animation:blink .9s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.menu-btn{font-family:'Share Tech Mono',monospace;font-size:clamp(11px,2vw,15px);padding:14px 40px;border:1px solid #00ffcc44;background:rgba(0,20,15,0.9);color:#00ffcc;cursor:pointer;letter-spacing:2px;transition:all .2s;width:clamp(260px,50vw,400px);text-align:left;position:relative}
-.menu-btn::before{content:'▶ ';color:#00ff88}
-.menu-btn:hover{background:rgba(0,60,45,0.9);border-color:#00ffcc;box-shadow:0 0 15px #00ffcc33;transform:translateX(6px)}
-.menu-btn .tag{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:9px;padding:2px 7px;border:1px solid;letter-spacing:1px}
-.tag-leve{border-color:#00ff8866;color:#00ff88}
-.tag-medio{border-color:#ffaa0066;color:#ffaa00}
-.tag-muerte{border-color:#ff333366;color:#ff3333}
-.tag-combo{border-color:#ff00ff66;color:#ff00ff;animation:blink .5s infinite}
-#menu-footer{font-size:9px;color:#ffffff22;letter-spacing:2px;text-align:center;margin-top:10px}
-
-/* ══ OVERLAY COMÚN ══ */
-.screen{position:fixed;inset:0;display:none;z-index:200}
-
-/* ══ HACKEO ══ */
-#hack{background:#000;flex-direction:column}
-#hack canvas{position:absolute;inset:0;width:100%;height:100%}
-#hack-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;padding:20px}
-#hack-skull{font-size:clamp(60px,15vw,120px);animation:shake .1s infinite}
-@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,2px)}75%{transform:translate(3px,-2px)}}
-#hack-title{font-family:'Orbitron',sans-serif;font-size:clamp(20px,5vw,48px);color:#ff0000;letter-spacing:4px;text-align:center;animation:glitch .3s infinite}
-@keyframes glitch{0%,100%{text-shadow:2px 0 #00ffcc,-2px 0 #ff0000;transform:translate(0)}33%{text-shadow:-2px 0 #00ffcc,2px 0 #ff0000;transform:translate(-2px,0)}66%{text-shadow:2px 0 #ff0000,-2px 0 #00ffcc;transform:translate(2px,0)}}
-#hack-bar-wrap{width:clamp(200px,60vw,500px);height:12px;background:#1a0000;border:1px solid #ff3333}
-#hack-bar{height:100%;background:linear-gradient(90deg,#ff0000,#ff6600);width:0%;transition:none}
-#hack-pct{font-size:clamp(24px,6vw,52px);color:#ff3333;font-family:'Orbitron',sans-serif}
-#hack-log{width:clamp(200px,70vw,600px);height:clamp(80px,15vh,140px);overflow:hidden;font-size:clamp(9px,1.5vw,12px);color:#ff4444;text-align:left}
-#hack-log div{line-height:1.8;animation:fadeIn .2s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#hack-ip{font-size:clamp(10px,2vw,14px);color:#ff6666;letter-spacing:2px;text-align:center}
-#hack-exit{position:absolute;bottom:20px;right:20px;font-size:10px;color:#ffffff11;cursor:pointer;letter-spacing:1px}
-#hack-exit:hover{color:#ffffff44}
-
-/* ══ BSOD ══ */
-#bsod{background:#0078d7;align-items:flex-start;justify-content:flex-start;padding:clamp(30px,8vw,80px)}
-#bsod-inner{max-width:700px}
-#bsod-sad{font-size:clamp(60px,12vw,100px);color:#fff;margin-bottom:20px;display:block}
-#bsod-title{font-size:clamp(20px,4vw,36px);color:#fff;font-family:sans-serif;font-weight:700;margin-bottom:20px;line-height:1.3}
-#bsod-body{font-size:clamp(11px,1.8vw,16px);color:#ffffffcc;font-family:sans-serif;line-height:1.8;margin-bottom:30px}
-#bsod-code{font-size:clamp(10px,1.5vw,13px);color:#fff;font-family:monospace;line-height:2}
-#bsod-pct{font-size:clamp(11px,1.8vw,14px);color:#fff;margin-top:30px;font-family:sans-serif}
-#bsod-progress{width:clamp(150px,40vw,300px);height:4px;background:#ffffff44;margin-top:8px}
-#bsod-pfill{height:100%;background:#fff;width:0%}
-#bsod-qr{position:absolute;bottom:30px;right:30px;width:70px;height:70px;background:#fff;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:6px}
-.qr-cell{background:#0078d7}
-.qr-cell.b{background:#000}
-
-/* ══ CÁMARA ══ */
-#cam{background:#000;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#cam-feed{width:clamp(200px,50vw,480px);height:clamp(150px,37vw,360px);background:#111;border:2px solid #ff0000;position:relative;overflow:hidden}
-#cam-video{width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(1.1)}
-#cam-no-video{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#ff3333;font-size:11px;letter-spacing:2px}
-#cam-overlay{position:absolute;inset:0;pointer-events:none}
-.cam-corner{position:absolute;width:20px;height:20px;border-color:#ff0000;border-style:solid}
-.cam-corner.tl{top:8px;left:8px;border-width:2px 0 0 2px}
-.cam-corner.tr{top:8px;right:8px;border-width:2px 2px 0 0}
-.cam-corner.bl{bottom:8px;left:8px;border-width:0 0 2px 2px}
-.cam-corner.br{bottom:8px;right:8px;border-width:0 2px 2px 0}
-#cam-rec{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:5px;font-size:10px;color:#ff0000;letter-spacing:2px}
-#cam-dot{width:8px;height:8px;border-radius:50%;background:#ff0000;animation:blink .6s infinite}
-#cam-cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;opacity:0.4}
-#cam-cross::before,#cam-cross::after{content:'';position:absolute;background:#ff0000}
-#cam-cross::before{width:100%;height:1px;top:50%;left:0}
-#cam-cross::after{width:1px;height:100%;left:50%;top:0}
-#cam-title{font-family:'Orbitron',sans-serif;font-size:clamp(14px,3vw,26px);color:#ff0000;letter-spacing:4px;text-align:center;animation:glitch .4s infinite}
-#cam-countdown{font-family:'Orbitron',sans-serif;font-size:clamp(40px,12vw,100px);color:#ff0000;text-shadow:0 0 30px #ff0000;animation:pulse .5s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-#cam-info{font-size:clamp(9px,1.5vw,12px);color:#ff4444;letter-spacing:2px;text-align:center;line-height:2}
-#cam-upload{font-size:clamp(9px,1.5vw,11px);color:#ff6666;letter-spacing:1px}
-#cam-exit{position:absolute;bottom:16px;right:16px;font-size:10px;color:#ffffff11;cursor:pointer;letter-spacing:1px}
-#cam-exit:hover{color:#ffffff44}
-#cam-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,0,0,0.03) 3px,rgba(255,0,0,0.03) 4px);pointer-events:none}
-
-/* ══ ESCAPE HINT ══ */
-#esc-hint{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:9px;color:#ffffff08;z-index:999;letter-spacing:2px;pointer-events:none}
-</style>
+<meta name="description" content="Hola :) Una página de Los Papus.">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Los Papus">
+<meta property="og:title" content="Hola :)">
+<meta property="og:description" content="Hola :) Una página de Los Papus.">
+<meta property="og:url" content="https://lospapusxdd.github.io/Trolls/">
+<meta property="og:image" content="https://lospapusxdd.github.io/Trolls/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hola :)">
+<meta name="twitter:description" content="Hola :) Una página de Los Papus.">
+<meta name="twitter:image" content="https://lospapusxdd.github.io/Trolls/og-image.png">
+<link rel="preload" href="fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sharetechmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ══ MENÚ ══ -->
-<div id="menu">
-  <div id="menu-title">⚠ SELECCIONA TU SUSTO ⚠</div>
-  <div id="menu-sub">BLACKARCH SCARE SYSTEM v2026</div>
-  <div id="menu-warn">⚡ RECUERDA TENER F11 PUESTO ⚡</div>
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
+</div>
 
-  <button class="menu-btn" onclick="startHack()">
-    Hackeo Falso
-    <span class="tag tag-medio">MEDIO</span>
-  </button>
-  <button class="menu-btn" onclick="startBSOD()">
-    Pantalla Azul de la Muerte
-    <span class="tag tag-leve">LEVE</span>
-  </button>
-  <button class="menu-btn" onclick="startCam()">
-    Te Estoy Grabando 👁
-    <span class="tag tag-muerte">MUERTE</span>
-  </button>
-  <button class="menu-btn" onclick="startCombo()">
-    COMBO MORTAL — Los Tres 💀
-    <span class="tag tag-combo">COMBO</span>
-  </button>
+<div id="menu" class="menu">
+  <header class="topbar">
+    <a class="brand" href="https://lospapusxdd.github.io/lospapusxdd/" target="_blank" rel="noopener" aria-label="Los Papus, inicio">
+      <span class="brand-mark">LP</span>
+      <span class="brand-text"><b>LOS PAPUS</b><small>Trolls</small></span>
+    </a>
+    <nav class="jump" aria-label="Elegir un susto">
+      <button type="button" class="jump-btn" data-start="hack">Hackeo</button>
+      <button type="button" class="jump-btn" data-start="bsod">Pantalla azul</button>
+      <button type="button" class="jump-btn" data-start="cam">Cámara</button>
+      <button type="button" class="jump-btn jump-combo" data-start="combo">Combo</button>
+    </nav>
+    <div class="top-links">
+      <a class="btn btn-ghost" href="https://lospapusxdd.github.io/lospapusxdd/" target="_blank" rel="noopener" title="Web de Los Papus"><span class="ico">🏠</span><span class="lbl">Los Papus</span></a>
+      <a class="btn btn-solid" href="https://lospapusxdd.github.io/papubank/" target="_blank" rel="noopener" title="PapuBank"><span class="ico">🏦</span><span class="lbl">PapuBank</span></a>
+    </div>
+  </header>
 
-  <div id="menu-footer">abre en fullscreen para mejor efecto • F11</div>
+  <main class="menu-main">
+    <p class="eyebrow">BLACKARCH SCARE SYSTEM v2026</p>
+    <h1 class="hero-title"><span>SELECCIONA</span> <span>TU SUSTO</span></h1>
+    <p class="tagline">Una caja de bromas para usarla en pantalla completa.</p>
+
+    <div class="fs-row">
+      <div class="warn-pill" id="fs-hint">⚡ Recuerda tener F11 puesto</div>
+      <button type="button" class="btn btn-solid" id="btn-fs">Poner en pantalla completa</button>
+    </div>
+
+    <div class="modes">
+      <button type="button" class="mode" data-start="hack">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 18h16M12 24h10M12 30h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="27" r="4" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <span class="mode-body">
+          <span class="mode-name">Hackeo Falso</span>
+          <span class="mode-desc">Sistema comprometido, logs y matrix.</span>
+        </span>
+        <span class="tag tag-medio">MEDIO</span>
+      </button>
+
+      <button type="button" class="mode" data-start="bsod">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="32" rx="3" stroke="currentColor" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="16" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700">:(</text></svg>
+        </span>
+        <span class="mode-body">
+          <span class="mode-name">Pantalla Azul de la Muerte</span>
+          <span class="mode-desc">La pantalla azul clásica de Windows.</span>
+        </span>
+        <span class="tag tag-leve">LEVE</span>
+      </button>
+
+      <button type="button" class="mode" data-start="cam">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="mode-body">
+          <span class="mode-name">Te Estoy Grabando 👁</span>
+          <span class="mode-desc">Acceso a cámara y cuenta regresiva.</span>
+        </span>
+        <span class="tag tag-muerte">MUERTE</span>
+      </button>
+
+      <button type="button" class="mode mode-combo" data-start="combo">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 8c-8 0-14 6-14 14 0 5 2 8 5 11v5c0 1.5 1.5 3 3.5 3h4v3h7v-3h4c2 0 3.5-1.5 3.5-3v-5c3-3 5-6 5-11 0-8-6-14-14-14z" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="22" r="2.5" fill="currentColor"/><circle cx="29" cy="22" r="2.5" fill="currentColor"/><path d="M24 27l-2 5h4l-2-5z" fill="currentColor"/></svg>
+        </span>
+        <span class="mode-body">
+          <span class="mode-name">COMBO MORTAL — Los Tres 💀</span>
+          <span class="mode-desc">Los tres sustos, uno detrás del otro.</span>
+        </span>
+        <span class="tag tag-combo">COMBO</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="menu-foot">
+    <p>Abre en pantalla completa para mejor efecto</p>
+    <p class="credit">LOS PAPUS © 2026 · HECHO CON 💀 POR SAEED</p>
+  </footer>
 </div>
 
 <!-- ══ HACKEO ══ -->
-<div class="screen" id="hack">
-  <canvas id="hack-canvas"></canvas>
-  <div id="hack-content">
-    <div id="hack-skull">💀</div>
-    <div id="hack-title">SISTEMA COMPROMETIDO</div>
-    <div id="hack-ip">IP DETECTADA: <span id="hack-ip-val">192.168.x.x</span></div>
-    <div id="hack-bar-wrap"><div id="hack-bar"></div></div>
-    <div id="hack-pct">0%</div>
-    <div id="hack-log"></div>
-    <div id="hack-exit" onclick="goMenu()">[ salir ]</div>
+<section class="screen" id="hack" hidden aria-label="Hackeo falso">
+  <div class="matrix" aria-hidden="true">
+    <div class="matrix-strip"></div>
+    <div class="matrix-strip slow"></div>
   </div>
-</div>
+  <div class="hack-content">
+    <svg class="skull" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M60 10c-26 0-46 17-46 44 0 15 7 26 16 34v12c0 5 4 9 11 9h7v8h24v-8h7c7 0 11-4 11-9V88c9-8 16-19 16-34 0-27-20-44-46-44z" fill="#120000" stroke="#ff2a2a" stroke-width="3"/>
+      <ellipse cx="42" cy="58" rx="11" ry="13" fill="#ff2a2a"/>
+      <ellipse cx="78" cy="58" rx="11" ry="13" fill="#ff2a2a"/>
+      <path d="M60 74l-7 16h14L60 74z" fill="#ff2a2a"/>
+      <path d="M36 96c3 4 8 6 14 6h20c6 0 11-2 14-6" stroke="#ff2a2a" stroke-width="2" fill="none"/>
+    </svg>
+    <h2 class="glitch" data-text="SISTEMA COMPROMETIDO">SISTEMA COMPROMETIDO</h2>
+    <p class="hack-ip">IP DETECTADA: <span id="hack-ip-val">192.168.x.x</span></p>
+    <div class="bar-wrap" aria-hidden="true"><div class="bar-fill" id="hack-bar"></div></div>
+    <p class="hack-pct" id="hack-pct">0%</p>
+    <div class="term">
+      <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><i>root@blackarch</i></div>
+      <div class="term-log" id="hack-log" aria-live="polite"></div>
+    </div>
+    <button type="button" class="exit" data-exit>Salir</button>
+  </div>
+</section>
 
 <!-- ══ BSOD ══ -->
-<div class="screen" id="bsod">
-  <div id="bsod-inner">
-    <span id="bsod-sad">:(</span>
-    <div id="bsod-title">Tu PC tuvo un problema y necesita<br>reiniciarse.</div>
-    <div id="bsod-body">
-      Estamos recopilando información sobre el error y luego<br>
-      reiniciaremos por ti.<br><br>
-      <strong>100% completado</strong>
-    </div>
-    <div id="bsod-code">
+<section class="screen screen-bsod" id="bsod" hidden aria-label="Pantalla azul de la muerte">
+  <div class="bsod-inner">
+    <svg class="bsod-sad" viewBox="0 0 90 130" aria-hidden="true">
+      <circle cx="22" cy="28" r="7.5" fill="#fff"/>
+      <circle cx="22" cy="64" r="7.5" fill="#fff"/>
+      <path d="M52 8c32 22 32 92 0 114" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <h2 class="bsod-title">Tu PC tuvo un problema y necesita reiniciarse.</h2>
+    <p class="bsod-body">
+      Estamos recopilando información sobre el error y luego reiniciaremos por ti.
+    </p>
+    <p class="bsod-done"><strong>100% completado</strong></p>
+    <p class="bsod-code">
       Código de detención: CRITICAL_PROCESS_DIED<br>
       Fallo en: ntoskrnl.exe<br>
       Dirección: 0xFFFFF803A1C28000<br>
       <span id="bsod-extra"></span>
-    </div>
-    <div id="bsod-pct">Recopilando información del error: <span id="bsod-n">0</span>%</div>
-    <div id="bsod-progress"><div id="bsod-pfill"></div></div>
+    </p>
+    <p class="bsod-pct">Recopilando información del error: <span id="bsod-n">0</span>%</p>
+    <div class="bsod-progress" aria-hidden="true"><div id="bsod-pfill"></div></div>
   </div>
-  <!-- QR fake -->
-  <div id="bsod-qr" id="bsod-qr"></div>
-  <div id="cam-exit" style="position:absolute;bottom:16px;right:16px;font-size:10px;color:#ffffff22;cursor:pointer" onclick="goMenu()">[ salir ]</div>
-</div>
+  <img class="bsod-qr" src="img/qr.png" alt="" width="166" height="166">
+  <button type="button" class="exit exit-bsod" data-exit>Salir</button>
+</section>
 
 <!-- ══ CÁMARA ══ -->
-<div class="screen" id="cam">
-  <div id="cam-title">⚠ ACCESO A CÁMARA DETECTADO ⚠</div>
-  <div id="cam-feed">
-    <video id="cam-video" autoplay muted playsinline></video>
-    <div id="cam-no-video">
-      <div style="font-size:28px">📷</div>
-      <div>CÁMARA ACTIVA</div>
-      <div style="color:#ff666688">TRANSMITIENDO...</div>
+<section class="screen screen-cam" id="cam" hidden aria-label="Te estoy grabando">
+  <h2 class="cam-title">⚠ Acceso a cámara detectado ⚠</h2>
+  <div class="cam-feed">
+    <video id="cam-video" autoplay muted playsinline webkit-playsinline></video>
+    <div id="cam-no-video" class="cam-fallback">
+      <div class="cam-noise" aria-hidden="true"></div>
+      <div class="cam-fallback-msg">
+        <span class="cam-ico" aria-hidden="true">📷</span>
+        <b>CÁMARA ACTIVA</b>
+        <span>TRANSMITIENDO...</span>
+      </div>
     </div>
-    <div id="cam-scanline"></div>
-    <div id="cam-overlay">
-      <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
-      <div class="cam-corner bl"></div><div class="cam-corner br"></div>
-      <div id="cam-rec"><div id="cam-dot"></div>REC</div>
-      <div id="cam-cross"></div>
+    <div class="cam-scan" aria-hidden="true"></div>
+    <div class="cam-hud" aria-hidden="true">
+      <span class="cam-corner tl"></span><span class="cam-corner tr"></span>
+      <span class="cam-corner bl"></span><span class="cam-corner br"></span>
+      <div class="cam-rec"><i></i> REC <span id="cam-timer">00:00</span></div>
+      <div class="cam-meta" id="cam-clock"></div>
+      <div class="cam-cross"></div>
     </div>
   </div>
-  <div id="cam-countdown">10</div>
-  <div id="cam-info">
+  <div class="cam-countdown" id="cam-countdown">10</div>
+  <p class="cam-info">
     TU CARA HA SIDO CAPTURADA<br>
     ENVIANDO A SERVIDOR REMOTO...<br>
     <span id="cam-upload">↑ Subiendo... 0 MB</span>
+  </p>
+  <button type="button" class="exit" data-exit>Salir</button>
+</section>
+
+<!-- ══ REVEAL (solo después del combo) ══ -->
+<section class="screen screen-reveal" id="reveal" hidden aria-label="Era una broma">
+  <div class="reveal-inner">
+    <p class="eyebrow">BLACKARCH SCARE SYSTEM v2026</p>
+    <p class="reveal-emoji" aria-hidden="true">💀</p>
+    <h2 class="hero-title"><span>ERA UNA</span> <span>BROMA</span></h2>
+    <p class="tagline">Te trolleamos.</p>
+    <p class="lead">Nadie te hackeó. Nadie te está grabando. Nadie se llevó tus archivos. Esto es de Los Papus.</p>
+    <div class="cta-row">
+      <button type="button" class="btn btn-solid btn-lg" data-exit>Volver al menú</button>
+      <a class="btn btn-ghost btn-lg" href="https://lospapusxdd.github.io/lospapusxdd/" target="_blank" rel="noopener">🏠 Web de Los Papus</a>
+      <a class="btn btn-ghost btn-lg" href="https://lospapusxdd.github.io/papubank/" target="_blank" rel="noopener">🏦 PapuBank</a>
+    </div>
   </div>
-  <div id="cam-exit" onclick="goMenu()">[ salir ]</div>
-</div>
+</section>
 
-<div id="esc-hint">ESC / click derecho para salir de fullscreen</div>
+<p class="esc-hint" id="esc-hint">ESC para volver · clic derecho sale de pantalla completa</p>
 
-<script>
-// ══════════════════════════════════
-// AUDIO — beep con Web Audio API
-// ══════════════════════════════════
-let audioCtx = null;
-function getAudio(){ if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
-
-function beep(freq=440, dur=0.15, vol=0.3, type='square'){
-  try{
-    const a=getAudio();
-    const o=a.createOscillator();
-    const g=a.createGain();
-    o.connect(g);g.connect(a.destination);
-    o.frequency.value=freq;o.type=type;
-    g.gain.setValueAtTime(vol,a.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+dur);
-    o.start();o.stop(a.currentTime+dur);
-  }catch(e){}
-}
-
-function alarmLoop(times=20){
-  let i=0;
-  const id=setInterval(()=>{
-    beep(880+Math.random()*200,0.1,0.4,'sawtooth');
-    if(++i>=times) clearInterval(id);
-  },120);
-  return id;
-}
-
-// ══════════════════════════════════
-// UTILIDADES
-// ══════════════════════════════════
-let comboMode=false;
-let activeTimers=[];
-let camStream=null;
-let alarmId=null;
-
-function T(fn,ms){ const id=setTimeout(fn,ms); activeTimers.push(id); return id; }
-function clearAll(){ activeTimers.forEach(clearTimeout); activeTimers=[]; if(alarmId) clearInterval(alarmId); }
-
-function showOnly(id){
-  document.getElementById('menu').style.display='none';
-  ['hack','bsod','cam'].forEach(s=>{
-    const el=document.getElementById(s);
-    el.style.display=s===id?'flex':'none';
-  });
-}
-
-function goMenu(){
-  clearAll();
-  stopCam();
-  comboMode=false;
-  ['hack','bsod','cam'].forEach(s=>document.getElementById(s).style.display='none');
-  document.getElementById('menu').style.display='flex';
-  // Reset
-  document.getElementById('hack-bar').style.width='0%';
-  document.getElementById('hack-pct').textContent='0%';
-  document.getElementById('hack-log').innerHTML='';
-  document.getElementById('bsod-pfill').style.width='0%';
-  document.getElementById('bsod-n').textContent='0';
-  document.getElementById('cam-countdown').textContent='10';
-  document.getElementById('cam-upload').textContent='↑ Subiendo... 0 MB';
-}
-
-// ══════════════════════════════════
-// HACKEO FALSO
-// ══════════════════════════════════
-const hackLogs=[
-  '[+] Iniciando exploit remoto...',
-  '[+] Bypass firewall exitoso',
-  '[*] Escaneando puertos abiertos...',
-  '[+] Puerto 22 abierto — SSH ACTIVO',
-  '[+] Puerto 3389 — RDP DETECTADO',
-  '[!] Contraseñas encontradas: 47',
-  '[+] Acceso root obtenido',
-  '[*] Descargando archivos personales...',
-  '[+] Historial del navegador capturado',
-  '[!] Cámara activada remotamente',
-  '[+] Micrófono comprometido',
-  '[*] Contactos exportados: 312',
-  '[+] Fotos personales: 1,847 archivos',
-  '[!] Tarjeta de crédito encontrada',
-  '[+] SISTEMA COMPLETAMENTE COMPROMETIDO',
-];
-
-const fakeIPs=['187.65.123.44','200.91.45.12','190.34.78.201','181.129.55.8'];
-
-function startHack(){
-  showOnly('hack');
-  initHackCanvas();
-  alarmId=alarmLoop(30);
-
-  const ip=fakeIPs[Math.floor(Math.random()*fakeIPs.length)];
-  document.getElementById('hack-ip-val').textContent=ip;
-
-  let pct=0, logI=0;
-  const log=document.getElementById('hack-log');
-  const bar=document.getElementById('hack-bar');
-  const pctEl=document.getElementById('hack-pct');
-
-  function step(){
-    pct=Math.min(100, pct+Math.random()*3+1);
-    bar.style.width=pct+'%';
-    pctEl.textContent=Math.round(pct)+'%';
-    if(logI<hackLogs.length && Math.random()>.4){
-      const d=document.createElement('div');
-      d.textContent=hackLogs[logI++];
-      log.appendChild(d);
-      if(log.children.length>7) log.removeChild(log.children[0]);
-      beep(200+Math.random()*100,0.05,0.1,'square');
-    }
-    if(pct<100){
-      T(step, 80+Math.random()*120);
-    } else {
-      beep(100,1,0.5,'sawtooth');
-      if(comboMode) T(()=>startBSOD(),1500);
-    }
-  }
-  T(step, 300);
-}
-
-// Matrix canvas del hackeo
-function initHackCanvas(){
-  const canvas=document.getElementById('hack-canvas');
-  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  const ctx=canvas.getContext('2d');
-  const cols=Math.floor(canvas.width/14);
-  const drops=Array.from({length:cols},()=>Math.random()*-50);
-  const chars='01ABCDEF0101DEADBEEF';
-  let running=true;
-  canvas._stop=()=>running=false;
-
-  function draw(){
-    if(!running) return;
-    ctx.fillStyle='rgba(0,0,0,0.08)';
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.font='12px monospace';
-    for(let i=0;i<cols;i++){
-      const ch=chars[Math.floor(Math.random()*chars.length)];
-      const x=i*14, y=drops[i]*16;
-      if(y>0&&y<canvas.height){
-        ctx.fillStyle=Math.random()>.7?'#ff0000':`rgb(${150+Math.random()*100|0},0,0)`;
-        ctx.fillText(ch,x,y);
-      }
-      drops[i]+=0.7;
-      if(drops[i]*16>canvas.height&&Math.random()>.97) drops[i]=Math.random()*-40;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-}
-
-// ══════════════════════════════════
-// BSOD
-// ══════════════════════════════════
-const bsodExtras=[
-  'Error en módulo: hal.dll',
-  'Volcado de memoria completo.',
-  'Por favor contacte soporte técnico.',
-  'Código: 0x0000007E SYSTEM_THREAD_EXCEPTION_NOT_HANDLED',
-];
-
-function startBSOD(){
-  showOnly('bsod');
-  beep(150,2,0.6,'square');
-
-  // QR fake
-  const qr=document.getElementById('bsod-qr');
-  qr.innerHTML='';
-  for(let i=0;i<49;i++){
-    const c=document.createElement('div');
-    c.className='qr-cell'+(Math.random()>.5?' b':'');
-    qr.appendChild(c);
-  }
-
-  document.getElementById('bsod-extra').textContent=bsodExtras[Math.floor(Math.random()*bsodExtras.length)];
-
-  let n=0;
-  const fill=document.getElementById('bsod-pfill');
-  const num=document.getElementById('bsod-n');
-  function tick(){
-    n=Math.min(100,n+Math.random()*2+0.5);
-    fill.style.width=n+'%';
-    num.textContent=Math.round(n);
-    if(n<100) T(tick,80+Math.random()*100);
-    else if(comboMode) T(()=>startCam(),2000);
-  }
-  T(tick,500);
-}
-
-// ══════════════════════════════════
-// CÁMARA
-// ══════════════════════════════════
-function stopCam(){
-  if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; }
-  document.getElementById('cam-video').srcObject=null;
-}
-
-function startCam(){
-  showOnly('cam');
-  alarmId=alarmLoop(40);
-
-  // Intentar acceder a la cámara
-  navigator.mediaDevices?.getUserMedia({video:true, audio:false})
-    .then(stream=>{
-      camStream=stream;
-      const v=document.getElementById('cam-video');
-      v.srcObject=stream;
-      document.getElementById('cam-no-video').style.display='none';
-    })
-    .catch(()=>{
-      // Sin permiso — igual se ve amenazante
-      document.getElementById('cam-no-video').style.display='flex';
-    });
-
-  // Cuenta regresiva
-  let count=10;
-  const cd=document.getElementById('cam-countdown');
-  const upEl=document.getElementById('cam-upload');
-  let mb=0;
-
-  function tick(){
-    count--;
-    cd.textContent=count;
-    beep(count>3?440:880, 0.15, 0.4, 'square');
-    mb+=Math.random()*8+2;
-    upEl.textContent=`↑ Subiendo... ${mb.toFixed(1)} MB`;
-    if(count>0) T(tick,1000);
-    else{
-      cd.textContent='📤';
-      cd.style.fontSize='clamp(30px,8vw,60px)';
-      beep(200,1.5,0.5,'sawtooth');
-      T(()=>{
-        if(!comboMode) return;
-        comboMode=false;
-        T(goMenu,3000);
-      },500);
-    }
-  }
-  T(tick,1000);
-}
-
-// ══════════════════════════════════
-// COMBO MORTAL
-// ══════════════════════════════════
-function startCombo(){
-  comboMode=true;
-  startHack();
-}
-
-// ESC vuelve al menú
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') goMenu();
-});
-</script>
+<noscript><p class="noscript">Esta página necesita JavaScript para mostrar los sustos.</p></noscript>
+<script src="app.js"></script>
 </body>
 </html>
